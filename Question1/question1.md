@@ -16,6 +16,8 @@ uid=1000(coder) gid=1000(coder) groups=1000(coder),27(sudo)
 
 **Explanation:** The `id` command displays the current user ID (uid), group ID (gid), and group memberships. The output shows the user "coder" belongs to the "coder" group and has sudo privileges.
 
+![My Image](screenshots/q1_1.png)
+
 **file created:** None
 
 ---
@@ -39,6 +41,8 @@ drwxr-xr-x 2 student student 4096 Jan 2 10:00 Documents
 
 **Explanation:** I checked my current location with `pwd`, which confirmed I am in `/home/student`. Then `ls -l` displayed the directory contents in long format, showing file permissions, ownership, and modification timestamps.
 
+![My Image](screenshots/q1_2.png)
+
 **file created:** None
 
 ---
@@ -56,6 +60,8 @@ echo "linux user environment verified" > user_info.txt
 *(No output is displayed on success)*
 
 **Explanation:** The `echo` command outputs text, and the `>` operator redirects it to create `user_info.txt`.
+
+![My Image](screenshots/q1_3&4.png)
 
 **file created:** user_info.txt
 
@@ -77,6 +83,8 @@ wc -m user_info.txt
 
 **Explanation:** The `wc -m` command counts characters in the file. The result is 32, including the newline character added by `echo`.
 
+![My Image](screenshots/q1_3&4.png)
+
 **file created:** None
 
 ---
@@ -96,6 +104,8 @@ man mkdir
 ` -p, --parents     no error if existing, make parent directories as needed`
 
 **Explanation:** The `man` command displays the manual page for `mkdir`. The `-p` option creates parent directories as needed and doesn't error if directories already exist.
+
+![My Image](screenshots/q1_5.png)
 
 **file created:** None
 
@@ -139,6 +149,8 @@ drwxr-xr-x 2 coder coder 2 Jun 26 2023 workspace
 
 **Explanation:** The `ls -l` command lists files in long format, showing permissions, ownership, size, and modification dates. The `user_info.txt` file is visible in the listing.
 
+![My Image](screenshots/q1_6.png)
+
 **file created:** None
 
 ---
@@ -159,6 +171,8 @@ grep: log.txt: No such file or directory
 
 **Explanation:** The `grep` command searches for patterns in files. The error indicates `log.txt` does not exist in the current directory.
 
+![My Image](screenshots/q1_7.png)
+
 **file created:** None
 
 ---
@@ -178,6 +192,8 @@ uname -r
 ```
 
 **Explanation:** The `uname -r` command displays the kernel release version running on the system.
+
+![My Image](screenshots/q1_8.png)
 
 **file created:** None
 
@@ -205,6 +221,8 @@ From ip-172-18-0-1.ec2.internal (172.18.0.1) icmp_seq=4 Destination Port Unreach
 
 **Explanation:** The `ping` command sends ICMP echo requests to test network connectivity. All packets were blocked, resulting in 100% packet loss due to "Destination Port Unreachable" errors.
 
+![My Image](screenshots/q1_9.png)
+
 **file created:** None
 
 ---
@@ -224,5 +242,7 @@ uptime
 ```
 
 **Explanation:** The `uptime` command displays system runtime, number of logged-in users, and CPU load averages for the last 1, 5, and 15 minutes.
+
+![My Image](screenshots/q1_10.png)
 
 **file created:** None

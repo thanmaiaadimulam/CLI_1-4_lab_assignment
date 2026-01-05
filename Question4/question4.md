@@ -16,6 +16,8 @@ up 2 weeks, 6 days, 48 minutes
 
 **Explanation:** Displays system uptime in "pretty" format showing how long the system has been running since the last reboot.
 
+![My Image](screenshots/q4_1.png)
+
 **file created:** None
 
 ---
@@ -76,6 +78,8 @@ ps -u coder
 
 **Explanation:** Lists all running processes owned by the user "coder", filtering out system processes and those belonging to other users.
 
+![My Image](screenshots/q4_2.png)
+
 **file created:** None
 
 ---
@@ -97,6 +101,8 @@ ps -u coder -o pid,pcpu,comm --sort=-pcpu | head -n 2
 
 **Explanation:** Sorts processes by CPU percentage in descending order and displays the top process to identify which application is consuming the most CPU.
 
+![My Image](screenshots/q4_3.png)
+
 **file created:** None
 
 ---
@@ -117,6 +123,8 @@ sleep 300 &
 
 **Explanation:** Starts a `sleep` command in the background using `&`. The shell returns the job ID (`[1]`) and the Process ID (712), allowing continued terminal use while the command runs.
 
+![My Image](screenshots/q4_4-9.png)
+
 **file created:** None
 
 ---
@@ -136,6 +144,8 @@ renice -n 10 -p 712
 ```
 
 **Explanation:** Changes the "niceness" of the background sleep process to 10 using `renice`, lowering its priority to be more "nice" to other processes competing for CPU.
+
+![My Image](screenshots/q4_4-9.png)
 
 **file created:** None
 
@@ -159,6 +169,8 @@ Swap:          8.0G        8.7M        8.0G
 
 **Explanation:** Displays system memory usage in human-readable format to verify available RAM and swap space usage.
 
+![My Image](screenshots/q4_4-9.png)
+
 **file created:** None
 
 ---
@@ -180,6 +192,8 @@ dockerPool/9027eeaf4359982261c55eaba530899fa04bd49661ec0c5ce29bf7daec3e6ded  13G
 
 **Explanation:** Checks disk usage for the partition hosting the home directory to verify available storage space.
 
+![My Image](screenshots/q4_4-9.png)
+
 **file created:** None
 
 ---
@@ -200,6 +214,8 @@ echo $SHELL
 
 **Explanation:** Prints the `$SHELL` environment variable to confirm the current shell being used to interpret commands.
 
+![My Image](screenshots/q4_4-9.png)
+
 **file created:** None
 
 ---
@@ -217,6 +233,8 @@ lscpu > system_report.txt
 *(No output on success)*
 
 **Explanation:** Runs `lscpu` to gather CPU architecture details and redirects the output to `system_report.txt` for later review.
+
+![My Image](screenshots/q4_4-9.png)
 
 **file created:** system_report.txt
 
@@ -264,5 +282,7 @@ du -h --max-depth=1 | sort -hr
 ```
 
 **Explanation:** Lists disk usage of directories in the home directory, limited to one level deep, sorted by size in descending order to identify the largest folders consuming disk space.
+
+![My Image](screenshots/q4_10.png)
 
 **file created:** None

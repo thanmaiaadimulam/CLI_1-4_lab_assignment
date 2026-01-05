@@ -14,6 +14,8 @@ mkdir ~/documents
 
 **Explanation:** Created directory `documents` in home directory.
 
+![My Image](screenshots/q2_1&2.png)
+
 **file created:** None
 
 ---
@@ -66,6 +68,8 @@ touch plan.txt
 
 **Explanation:** Created empty file `plan.txt`.
 
+![My Image](screenshots/q2_1&2.png)
+
 **file created:** plan.txt
 
 ---
@@ -85,6 +89,8 @@ echo "Draft project timeline:
 *(No output on success)*
 
 **Explanation:** Added multi-line text to `plan.txt` using output redirection.
+
+![My Image](screenshots/q2_3-9.png)
 
 **file created:** None
 
@@ -106,6 +112,8 @@ ls -l plan.txt
 
 **Explanation:** Displayed file metadata showing owner, permissions, size, and modification time.
 
+![My Image](screenshots/q2_3-9.png)
+
 **file created:** None
 
 ---
@@ -123,6 +131,8 @@ cp plan.txt plan_copy.txt
 *(No output on success)*
 
 **Explanation:** Created copy of `plan.txt` as `plan_copy.txt`.
+
+![My Image](screenshots/q2_3-9.png)
 
 **file created:** plan_copy.txt
 
@@ -142,6 +152,8 @@ cd ..; mv documents project_documents
 
 **Explanation:** Navigated to parent directory and renamed `documents` to `project_documents`.
 
+![My Image](screenshots/q2_3-9.png)
+
 **file created:** None
 
 ---
@@ -160,6 +172,8 @@ mkdir project_documents/archive
 
 **Explanation:** Created `archive` subdirectory inside `project_documents`.
 
+![My Image](screenshots/q2_3-9.png)
+
 **file created:** None
 
 ---
@@ -177,6 +191,8 @@ mv project_documents/plan_copy.txt project_documents/archive/
 *(No output on success)*
 
 **Explanation:** Moved `plan_copy.txt` into the `archive` subdirectory.
+
+![My Image](screenshots/q2_3-9.png)
 
 **file created:** None
 
@@ -202,6 +218,8 @@ plan_copy.txt
 
 **Explanation:** Listed directory contents recursively showing all subdirectories and files.
 
+![My Image](screenshots/q2_3-9.png)
+
 **file created:** None
 
 ---
@@ -221,5 +239,7 @@ readlink -f project_documents/archive/plan_copy.txt
 ```
 
 **Explanation:** Displayed absolute path of the file.
+
+![My Image](screenshots/q2_10.png)
 
 **file created:** None

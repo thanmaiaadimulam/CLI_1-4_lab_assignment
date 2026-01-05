@@ -14,6 +14,8 @@ echo "Original Data" > ~/sample_data.txt
 
 **Explanation:** Created `sample_data.txt` in the home directory with text content as the source file for linking tests.
 
+![My Image](screenshots/q3_1-7.png)
+
 **file created:** sample_data.txt
 
 ---
@@ -32,6 +34,8 @@ ln ~/sample_data.txt ~/sample_hard.txt
 
 **Explanation:** Created a hard link `sample_hard.txt` that points to the same physical data block as the original file.
 
+![My Image](screenshots/q3_1-7.png)
+
 **file created:** sample_hard.txt
 
 ---
@@ -49,6 +53,8 @@ ln -s ~/sample_data.txt ~/sample_soft.txt
 *(No output on success)*
 
 **Explanation:** Created a symbolic link `sample_soft.txt` that contains a path pointer to the original file, not the data itself.
+
+![My Image](screenshots/q3_1-7.png)
 
 **file created:** sample_soft.txt
 
@@ -72,6 +78,8 @@ ls -i ~/sample_*.txt
 
 **Explanation:** Displayed inode numbers for all three files. The original file and hard link share the same inode (232840), while the symbolic link has a different inode (230035).
 
+![My Image](screenshots/q3_1-7.png)
+
 **file created:** None
 
 ---
@@ -87,6 +95,8 @@ ls -i ~/sample_*.txt
 *(Analysis of previous output)*
 
 **Explanation:** `sample_data.txt` and `sample_hard.txt` share the same inode number (232840) because they point to the same physical data. The soft link has a unique inode because it is a distinct file pointing to a path.
+
+![My Image](screenshots/q3_1-7.png)
 
 **file created:** None
 
@@ -115,6 +125,8 @@ Change: 2026-01-05 17:41:32.749704382 +0000
 
 **Explanation:** Used `stat` to view detailed metadata. The "Links: 2" field confirms there are two hard links pointing to this data (the original file and the hard link).
 
+![My Image](screenshots/q3_6.png)
+
 **file created:** None
 
 ---
@@ -134,6 +146,8 @@ du -sh ~
 ```
 
 **Explanation:** Checked total disk usage of the home directory using `du` with human-readable (`-h`) and summary (`-s`) flags.
+
+![My Image](screenshots/q3_1-7.png)
 
 **file created:** None
 
@@ -157,6 +171,8 @@ lrwxrwxrwx 1 coder coder 28 Jan 5 17:24 sample_soft.txt -> /home/coder/sample_da
 
 **Explanation:** Listed files with human-readable sizes. The soft link is small (bytes matching the path length) compared to the actual data files.
 
+![My Image](screenshots/q3_8.png)
+
 **file created:** None
 
 ---
@@ -176,6 +192,8 @@ rm ~/sample_soft.txt; ls -l ~/sample_data.txt
 ```
 
 **Explanation:** Deleted the symbolic link and checked the original file. The original file remains untouched because deleting a soft link only removes the pointer, not the actual data.
+
+![My Image](screenshots/q3_9-10.png)
 
 **file created:** None
 
@@ -209,5 +227,7 @@ tmpfs          125G     0  125G   0% /sys/firmware
 ```
 
 **Explanation:** Used `df -h` to show available storage space on mounted file systems, providing a high-level view of disk capacity.
+
+![My Image](screenshots/q3_9-10.png)
 
 **file created:** None
