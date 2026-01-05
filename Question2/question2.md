@@ -216,7 +216,7 @@ project_documents/archive:
 plan_copy.txt
 ```
 
-**Explanation:** Listed directory contents recursively showing all subdirectories and files.
+**Explanation:** Listed directory contents.
 
 ![My Image](screenshots/q2_3-9.png)
 
