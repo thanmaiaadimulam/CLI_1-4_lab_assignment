@@ -12,7 +12,7 @@ echo "Original Data" > ~/sample_data.txt
 
 *(No output on success)*
 
-**Explanation:** Created `sample_data.txt` in the home directory with text content as the source file for linking tests.
+**Explanation:** Created `sample_data.txt` in the home directory with text content for linking tests.
 
 ![My Image](screenshots/q3_1-7.png)
 
@@ -32,7 +32,7 @@ ln ~/sample_data.txt ~/sample_hard.txt
 
 *(No output on success)*
 
-**Explanation:** Created a hard link `sample_hard.txt` that points to the same physical data block as the original file.
+**Explanation:** Created a hard link `sample_hard.txt` that points to the original file.
 
 ![My Image](screenshots/q3_1-7.png)
 
@@ -52,7 +52,7 @@ ln -s ~/sample_data.txt ~/sample_soft.txt
 
 *(No output on success)*
 
-**Explanation:** Created a symbolic link `sample_soft.txt` that contains a path pointer to the original file, not the data itself.
+**Explanation:** Created a symbolic link `sample_soft.txt` that contains a path pointer to the original file.
 
 ![My Image](screenshots/q3_1-7.png)
 
@@ -123,7 +123,7 @@ Change: 2026-01-05 17:41:32.749704382 +0000
  Birth: -
 ```
 
-**Explanation:** Used `stat` to view detailed metadata. The "Links: 2" field confirms there are two hard links pointing to this data (the original file and the hard link).
+**Explanation:** Used `stat` to view detailed metadata. The "Links: 2" field confirms there are two hard links pointing to (the original file and the hard link).
 
 ![My Image](screenshots/q3_6.png)
 
@@ -145,7 +145,7 @@ du -sh ~
 39M /home/coder
 ```
 
-**Explanation:** Checked total disk usage of the home directory using `du` with human-readable (`-h`) and summary (`-s`) flags.
+**Explanation:** Checked total disk usage of the home directory using `du` with human-readable (`-h`) and summary (`-s`).
 
 ![My Image](screenshots/q3_1-7.png)
 
@@ -169,7 +169,7 @@ ls -lh ~
 lrwxrwxrwx 1 coder coder 28 Jan 5 17:24 sample_soft.txt -> /home/coder/sample_data.txt
 ```
 
-**Explanation:** Listed files with human-readable sizes. The soft link is small (bytes matching the path length) compared to the actual data files.
+**Explanation:** The soft link is small compared to the actual data files.
 
 ![My Image](screenshots/q3_8.png)
 
@@ -191,7 +191,7 @@ rm ~/sample_soft.txt; ls -l ~/sample_data.txt
 -rw-r--r-- 2 coder coder 14 Jan 5 17:40 /home/coder/sample_data.txt
 ```
 
-**Explanation:** Deleted the symbolic link and checked the original file. The original file remains untouched because deleting a soft link only removes the pointer, not the actual data.
+**Explanation:** Deleted the symbolic link and checked the original file. The original file is untouched because deleting a soft link only removes the pointer, not the actual data.
 
 ![My Image](screenshots/q3_9-10.png)
 
@@ -226,7 +226,7 @@ tmpfs          125G     0  125G   0% /proc/scsi
 tmpfs          125G     0  125G   0% /sys/firmware
 ```
 
-**Explanation:** Used `df -h` to show available storage space on mounted file systems, providing a high-level view of disk capacity.
+**Explanation:** Used `df -h` to show available storage space.
 
 ![My Image](screenshots/q3_9-10.png)
 
