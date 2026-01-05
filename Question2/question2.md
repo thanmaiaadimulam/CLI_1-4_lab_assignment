@@ -12,7 +12,7 @@ mkdir ~/documents
 
 *(No output on success)*
 
-**Explanation:** I created a new directory named `documents` inside my home directory (`~`). This establishes the dedicated workspace for the project files.
+**Explanation:** Created directory `documents` in home directory.
 
 **file created:** None
 
@@ -23,14 +23,48 @@ mkdir ~/documents
 **Command:**
 
 ```bash
-cd ~/documents; touch plan.txt
+cd ~/document; touch plan.txt
+```
+
+**Output:**
+
+```text
+bash: cd: /home/coder/document: No such file or directory
+```
+
+**Explanation:** Attempted to change directory to `~/document` (typo) and create `plan.txt`, but the directory doesn't exist.
+
+**file created:** None
+
+---
+
+**Command:**
+
+```bash
+cd ~/documents
 ```
 
 **Output:**
 
 *(No output on success)*
 
-**Explanation:** I changed my working directory into `documents` and used `touch` to create an empty file named `plan.txt`. This prepares the file for future editing.
+**Explanation:** Changed directory to `~/documents` (corrected).
+
+**file created:** None
+
+---
+
+**Command:**
+
+```bash
+touch plan.txt
+```
+
+**Output:**
+
+*(No output on success)*
+
+**Explanation:** Created empty file `plan.txt`.
 
 **file created:** plan.txt
 
@@ -41,14 +75,16 @@ cd ~/documents; touch plan.txt
 **Command:**
 
 ```bash
-echo "Draft project timeline: Phase 1 starts Monday." > plan.txt
+echo "Draft project timeline:
+> 
+> Phase 1 starts Monday." > plan.txt
 ```
 
 **Output:**
 
 *(No output on success)*
 
-**Explanation:** I added sample text to `plan.txt` using output redirection. This populates the file with initial content without opening a text editor.
+**Explanation:** Added multi-line text to `plan.txt` using output redirection.
 
 **file created:** None
 
@@ -65,10 +101,10 @@ ls -l plan.txt
 **Output:**
 
 ```text
--rw-r--r-- 1 student student 45 Jan 2 10:20 plan.txt
+-rw-r--r-- 1 coder coder 48 Jan 5 17:17 plan.txt
 ```
 
-**Explanation:** I inspected the file's metadata. The output confirms that the user "student" is the owner and has read/write permissions (`rw-`).
+**Explanation:** Displayed file metadata showing owner, permissions, size, and modification time.
 
 **file created:** None
 
@@ -86,7 +122,7 @@ cp plan.txt plan_copy.txt
 
 *(No output on success)*
 
-**Explanation:** I created a duplicate of the file named `plan_copy.txt`. This serves as a backup before moving files around.
+**Explanation:** Created copy of `plan.txt` as `plan_copy.txt`.
 
 **file created:** plan_copy.txt
 
@@ -104,7 +140,7 @@ cd ..; mv documents project_documents
 
 *(No output on success)*
 
-**Explanation:** I navigated back to the parent directory and renamed the `documents` folder to `project_documents`. The `mv` command handles both moving and renaming functions in Linux.
+**Explanation:** Navigated to parent directory and renamed `documents` to `project_documents`.
 
 **file created:** None
 
@@ -122,7 +158,7 @@ mkdir project_documents/archive
 
 *(No output on success)*
 
-**Explanation:** I created a new subdirectory named `archive` inside the `project_documents` folder. This helps organize older files separate from active ones.
+**Explanation:** Created `archive` subdirectory inside `project_documents`.
 
 **file created:** None
 
@@ -140,7 +176,7 @@ mv project_documents/plan_copy.txt project_documents/archive/
 
 *(No output on success)*
 
-**Explanation:** I moved `plan_copy.txt` into the new `archive` subdirectory. This declutters the main project folder while preserving the backup.
+**Explanation:** Moved `plan_copy.txt` into the `archive` subdirectory.
 
 **file created:** None
 
@@ -164,7 +200,7 @@ project_documents/archive:
 plan_copy.txt
 ```
 
-**Explanation:** I listed the directory contents recursively with `-R`. This displayed the contents of the main folder and the contents of the `archive` subdirectory in a single view.
+**Explanation:** Listed directory contents recursively showing all subdirectories and files.
 
 **file created:** None
 
@@ -181,9 +217,9 @@ readlink -f project_documents/archive/plan_copy.txt
 **Output:**
 
 ```text
-/home/student/project_documents/archive/plan_copy.txt
+/home/coder/project_documents/archive/plan_copy.txt
 ```
 
-**Explanation:** I displayed the absolute path of the moved file. This confirms exactly where the file resides in the system's full directory tree.
+**Explanation:** Displayed absolute path of the file.
 
 **file created:** None

@@ -11,10 +11,10 @@ id
 **Output:**
 
 ```text
-uid=1001(student) gid=1001(student) groups=1001(student),27(sudo)
+uid=1000(coder) gid=1000(coder) groups=1000(coder),27(sudo)
 ```
 
-**Explanation:** I used the `id` command to display my current user ID (uid) and group IDs (gid). The output confirms my username is "student" and lists the groups I belong to, including the sudo group.
+**Explanation:** The `id` command displays the current user ID (uid), group ID (gid), and group memberships. The output shows the user "coder" belongs to the "coder" group and has sudo privileges.
 
 **file created:** None
 
@@ -48,14 +48,14 @@ drwxr-xr-x 2 student student 4096 Jan 2 10:00 Documents
 **Command:**
 
 ```bash
-echo "Linux user environment verified" > user_info.txt
+echo "linux user environment verified" > user_info.txt
 ```
 
 **Output:**
 
 *(No output is displayed on success)*
 
-**Explanation:** I used the `echo` command to generate the specific text string and the `>` redirection operator to write that text into a new file named `user_info.txt`. This created the file without needing to open a text editor.
+**Explanation:** The `echo` command outputs text, and the `>` operator redirects it to create `user_info.txt`.
 
 **file created:** user_info.txt
 
@@ -75,7 +75,7 @@ wc -m user_info.txt
 32 user_info.txt
 ```
 
-**Explanation:** I used `wc -m` to count the characters in `user_info.txt`. The result is 32 because `echo` adds a hidden newline character at the end of the 31-character string.
+**Explanation:** The `wc -m` command counts characters in the file. The result is 32, including the newline character added by `echo`.
 
 **file created:** None
 
@@ -95,7 +95,7 @@ man mkdir
 
 ` -p, --parents     no error if existing, make parent directories as needed`
 
-**Explanation:** I accessed the manual for `mkdir`. I identified the `-p` option, which is useful because it allows the creation of nested directory trees (e.g., dir1/dir2) in a single command and prevents errors if the directory already exists.
+**Explanation:** The `man` command displays the manual page for `mkdir`. The `-p` option creates parent directories as needed and doesn't error if directories already exist.
 
 **file created:** None
 
@@ -112,13 +112,32 @@ ls -l ~
 **Output:**
 
 ```text
-total 8
-drwxr-xr-x 2 student student 4096 Jan 2 10:00 Desktop
-drwxr-xr-x 2 student student 4096 Jan 2 10:00 Documents
--rw-r--r-- 1 student student   32 Jan 2 10:05 user_info.txt
+total 27
+drwxr-xr-x 4 coder coder 4 Jan 5 16:32 coursera
+drwxr-xr-x 3 coder coder 3 Jun 26 2023 data
+drwxrwxrwx 2 nobody nogroup 6144 Jan 2 15:10 Desktop
+drwxr-xr-x 2 root root 6144 Dec 17 04:28 Desktop-ro
+drwxr-xr-x 2 coder coder 4 Jun 26 2023 Desktop.save
+drwxr-xr-x 2 coder coder 2 Jan 5 16:32 Documents
+drwxr-xr-x 2 coder coder 2 Jan 5 16:32 Downloads
+drwxr-xr-x 2 coder coder 13 Jun 26 2023 install
+drwxr-xr-x 2 coder coder 2 Jan 5 16:32 Music
+drwxr-xr-x 20 coder coder 21 Jun 26 2023 node_modules
+drwxr-xr-x 9 coder coder 20 Jun 26 2023 noVNC
+-rw-r--r-- 1 coder coder 75 Jun 26 2023 package.json
+-rw-r--r-- 1 coder coder 11316 Jun 26 2023 package-lock.json
+drwxr-xr-x 2 coder coder 2 Jan 5 16:32 Pictures
+drwxr-xr-x 2 coder coder 2 Jan 5 16:32 Public
+drwxr-xr-x 2 coder coder 2 Jan 5 16:32 Templates
+-rw-r--r-- 1 coder coder 32 Jan 5 16:55 user_info.txt
+drwxr-xr-x 2 coder coder 2 Jan 5 16:32 Videos
+-rw-r--r-- 1 coder coder 60 Jan 5 16:32 wm.log
+-rwxr-xr-x 1 coder coder 308 Jun 26 2023 wm_startup.sh
+drwxr-xr-x 2 coder coder 2 Jun 26 2023 workspace
+-rwxr-xr-x 1 coder coder 314 Jun 26 2023 wrapper_process.sh
 ```
 
-**Explanation:** I listed the contents of my home directory (`~`) using standard long format. The output is sorted alphabetically by filename by default, showing the `user_info.txt` file I just created.
+**Explanation:** The `ls -l` command lists files in long format, showing permissions, ownership, size, and modification dates. The `user_info.txt` file is visible in the listing.
 
 **file created:** None
 
@@ -129,18 +148,18 @@ drwxr-xr-x 2 student student 4096 Jan 2 10:00 Documents
 **Command:**
 
 ```bash
-grep "admin" log.txt
+grep "coder@2a8ffa0b2aef" log.txt
 ```
 
 **Output:**
 
 ```text
-User admin logged in
+grep: log.txt: No such file or directory
 ```
 
-**Explanation:** I searched `log.txt` for the string "admin" using `grep`. The command filtered the file content and printed only the specific line containing the search term.
+**Explanation:** The `grep` command searches for patterns in files. The error indicates `log.txt` does not exist in the current directory.
 
-**file created:** log.txt
+**file created:** None
 
 ---
 
@@ -155,10 +174,10 @@ uname -r
 **Output:**
 
 ```text
-5.15.0-91-generic
+6.5.0-1024-aws
 ```
 
-**Explanation:** I displayed the release version of the currently running Linux kernel. This confirms which version of the OS core is managing the system hardware.
+**Explanation:** The `uname -r` command displays the kernel release version running on the system.
 
 **file created:** None
 
@@ -175,12 +194,16 @@ ping -c 4 www.google.com
 **Output:**
 
 ```text
-64 bytes from 142.250.1.104: icmp_seq=1 ttl=116 time=14.2 ms
-...
-4 packets transmitted, 4 received, 0% packet loss
+PING www.google.com (172.253.63.106) 56(84) bytes of data.
+From ip-172-18-0-1.ec2.internal (172.18.0.1) icmp_seq=1 Destination Port Unreachable
+From ip-172-18-0-1.ec2.internal (172.18.0.1) icmp_seq=2 Destination Port Unreachable
+From ip-172-18-0-1.ec2.internal (172.18.0.1) icmp_seq=3 Destination Port Unreachable
+From ip-172-18-0-1.ec2.internal (172.18.0.1) icmp_seq=4 Destination Port Unreachable
+--- www.google.com ping statistics ---
+4 packets transmitted, 0 received, +4 errors, 100% packet loss, time 3040ms
 ```
 
-**Explanation:** I sent 4 ICMP echo requests to Google's server. The successful replies indicate that the network interface is up, DNS resolution is working, and the internet is reachable.
+**Explanation:** The `ping` command sends ICMP echo requests to test network connectivity. All packets were blocked, resulting in 100% packet loss due to "Destination Port Unreachable" errors.
 
 **file created:** None
 
@@ -197,9 +220,9 @@ uptime
 **Output:**
 
 ```text
- 10:15:00 up 2 days,  1:30,  1 user,  load average: 0.00, 0.01, 0.05
+17:06:43 up 14 days, 5 min, 0 users, load average: 5.41, 7.27, 7.46
 ```
 
-**Explanation:** I checked the system status using `uptime`. The output shows the system has been running for 2 days, there is 1 active user, and the CPU load average over the last 1, 5, and 15 minutes is very low.
+**Explanation:** The `uptime` command displays system runtime, number of logged-in users, and CPU load averages for the last 1, 5, and 15 minutes.
 
 **file created:** None

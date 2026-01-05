@@ -12,7 +12,7 @@ echo "Original Data" > ~/sample_data.txt
 
 *(No output on success)*
 
-**Explanation:** I created `sample_data.txt` in the home directory with some text content. This serves as the source file for the linking tests.
+**Explanation:** Created `sample_data.txt` in the home directory with text content as the source file for linking tests.
 
 **file created:** sample_data.txt
 
@@ -30,7 +30,7 @@ ln ~/sample_data.txt ~/sample_hard.txt
 
 *(No output on success)*
 
-**Explanation:** I created a hard link named `sample_hard.txt`. This file now points to the exact same physical data block on the disk as the original file.
+**Explanation:** Created a hard link `sample_hard.txt` that points to the same physical data block as the original file.
 
 **file created:** sample_hard.txt
 
@@ -48,7 +48,7 @@ ln -s ~/sample_data.txt ~/sample_soft.txt
 
 *(No output on success)*
 
-**Explanation:** I created a symbolic (soft) link named `sample_soft.txt`. This file is essentially a pointer that contains the path to the original file, not the data itself.
+**Explanation:** Created a symbolic link `sample_soft.txt` that contains a path pointer to the original file, not the data itself.
 
 **file created:** sample_soft.txt
 
@@ -65,12 +65,12 @@ ls -i ~/sample_*.txt
 **Output:**
 
 ```text
-234567 /home/student/sample_data.txt
-234567 /home/student/sample_hard.txt
-234568 /home/student/sample_soft.txt
+232840 /home/coder/sample_data.txt
+230035 /home/coder/sample_soft.txt
+232840 /home/coder/sample_hard.txt
 ```
 
-**Explanation:** I displayed the inode numbers for all three files. I observed the inode numbers (the first column) to see how the system identifies these files internally.
+**Explanation:** Displayed inode numbers for all three files. The original file and hard link share the same inode (232840), while the symbolic link has a different inode (230035).
 
 **file created:** None
 
@@ -86,7 +86,7 @@ ls -i ~/sample_*.txt
 
 *(Analysis of previous output)*
 
-**Explanation:** I observed that `sample_data.txt` and `sample_hard.txt` share the **same inode number** (e.g., 234567) because they point to the same physical data. The soft link has a unique inode because it is a distinct file pointing to a path.
+**Explanation:** `sample_data.txt` and `sample_hard.txt` share the same inode number (232840) because they point to the same physical data. The soft link has a unique inode because it is a distinct file pointing to a path.
 
 **file created:** None
 
@@ -103,13 +103,17 @@ stat ~/sample_data.txt
 **Output:**
 
 ```text
-  File: /home/student/sample_data.txt
-  Size: 14         Blocks: 8          IO Block: 4096   regular file
-  Links: 2
-  ...
+  File: /home/coder/sample_data.txt
+  Size: 14               Blocks: 2          IO Block: 512   regular file
+Device: 67h/103d      Inode: 232840       Links: 2
+Access: (0644/-rw-r--r--)  Uid: ( 1000/ coder)   Gid: ( 1000/ coder)
+Access: 2026-01-05 17:40:16.773289210 +0000
+Modify: 2026-01-05 17:40:16.773289210 +0000
+Change: 2026-01-05 17:41:32.749704382 +0000
+ Birth: -
 ```
 
-**Explanation:** I used `stat` to view detailed metadata. The "Links: 2" field confirms there are two hard links pointing to this data (the original file and the hard link I created).
+**Explanation:** Used `stat` to view detailed metadata. The "Links: 2" field confirms there are two hard links pointing to this data (the original file and the hard link).
 
 **file created:** None
 
@@ -126,10 +130,10 @@ du -sh ~
 **Output:**
 
 ```text
-150M    /home/student
+39M /home/coder
 ```
 
-**Explanation:** I checked the total disk usage of my home directory using `du` with the human-readable (`-h`) and summary (`-s`) flags. This calculates the size of all files inside the directory.
+**Explanation:** Checked total disk usage of the home directory using `du` with human-readable (`-h`) and summary (`-s`) flags.
 
 **file created:** None
 
@@ -146,12 +150,12 @@ ls -lh ~
 **Output:**
 
 ```text
--rw-r--r-- 2 student student 14 Jan 2 10:30 sample_data.txt
--rw-r--r-- 2 student student 14 Jan 2 10:30 sample_hard.txt
-lrwxrwxrwx 1 student student 28 Jan 2 10:30 sample_soft.txt -> /home/student/sample_data.txt
+-rw-r--r-- 2 coder coder 14 Jan 5 17:40 sample_data.txt
+-rw-r--r-- 2 coder coder 14 Jan 5 17:40 sample_hard.txt
+lrwxrwxrwx 1 coder coder 28 Jan 5 17:24 sample_soft.txt -> /home/coder/sample_data.txt
 ```
 
-**Explanation:** I listed the files with human-readable sizes. The soft link is very small (often just bytes matching the length of the path) compared to the actual data files.
+**Explanation:** Listed files with human-readable sizes. The soft link is small (bytes matching the path length) compared to the actual data files.
 
 **file created:** None
 
@@ -168,10 +172,10 @@ rm ~/sample_soft.txt; ls -l ~/sample_data.txt
 **Output:**
 
 ```text
--rw-r--r-- 2 student student 14 Jan 2 10:30 /home/student/sample_data.txt
+-rw-r--r-- 2 coder coder 14 Jan 5 17:40 /home/coder/sample_data.txt
 ```
 
-**Explanation:** I deleted the symbolic link and checked the original file. The original file remains untouched because deleting a soft link only removes the pointer, not the actual data.
+**Explanation:** Deleted the symbolic link and checked the original file. The original file remains untouched because deleting a soft link only removes the pointer, not the actual data.
 
 **file created:** None
 
@@ -189,9 +193,21 @@ df -h
 
 ```text
 Filesystem      Size  Used Avail Use% Mounted on
-/dev/sda1       50G   10G   40G   20% /
+dockerPool/44e7c7cb37921273f11663ef5be94a59761cce7b43f16e5a9d4a191eadccc9ad
+                13G  3.7G  9.3G  29% /
+tmpfs           64M     0   64M   0% /dev
+shm             64M     0   64M   0% /dev/shm
+dockerPool     249G  6.8G  242G   3% /etc/hosts
+fs-096477e837a108781.efs.us-east-1.amazonaws.com:/workspaces/fkmbpecglzbo/volumes/DByYRL0a/files
+               8.0E   77T  8.0E   1% /home/coder/Desktop
+fs-096477e837a108781.efs.us-east-1.amazonaws.com:/templates/iTq0PTcr/v1/files
+               8.0E   77T  8.0E   1% /home/coder/Desktop-ro
+devtmpfs       125G     0  125G   0% /dev/tty
+tmpfs          125G     0  125G   0% /proc/acpi
+tmpfs          125G     0  125G   0% /proc/scsi
+tmpfs          125G     0  125G   0% /sys/firmware
 ```
 
-**Explanation:** I used `df -h` (Disk Free) to show the available storage space on the mounted file systems. This gives a high-level view of disk capacity, whereas `du` showed specific directory usage.
+**Explanation:** Used `df -h` to show available storage space on mounted file systems, providing a high-level view of disk capacity.
 
 **file created:** None
