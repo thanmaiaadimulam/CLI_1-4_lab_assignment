@@ -39,7 +39,7 @@ drwxr-xr-x 2 student student 4096 Jan 2 10:00 Desktop
 drwxr-xr-x 2 student student 4096 Jan 2 10:00 Documents
 ```
 
-**Explanation:** I checked my current location with `pwd`, which confirmed I am in `/home/student`. Then `ls -l` displayed the directory contents in long format, showing file permissions, ownership, and modification timestamps.
+**Explanation:** I checked my current location with `pwd`, which confirmed I am in `/home/student`. Then `ls -l` displayed the directory contents.
 
 ![My Image](screenshots/q1_2.png)
 
@@ -81,7 +81,7 @@ wc -m user_info.txt
 32 user_info.txt
 ```
 
-**Explanation:** The `wc -m` command counts characters in the file. The result is 32, including the newline character added by `echo`.
+**Explanation:** The `wc -m` command counts characters in the file. The result is 32, with the newline character added by `echo`.
 
 ![My Image](screenshots/q1_3&4.png)
 
@@ -103,7 +103,7 @@ man mkdir
 
 ` -p, --parents     no error if existing, make parent directories as needed`
 
-**Explanation:** The `man` command displays the manual page for `mkdir`. The `-p` option creates parent directories as needed and doesn't error if directories already exist.
+**Explanation:** The `man` command displays the manual page for `mkdir`. The `-p` option creates parent directories as needed.
 
 ![My Image](screenshots/q1_5.png)
 
@@ -147,7 +147,7 @@ drwxr-xr-x 2 coder coder 2 Jun 26 2023 workspace
 -rwxr-xr-x 1 coder coder 314 Jun 26 2023 wrapper_process.sh
 ```
 
-**Explanation:** The `ls -l` command lists files in long format, showing permissions, ownership, size, and modification dates. The `user_info.txt` file is visible in the listing.
+**Explanation:** The `ls -l` command lists files, showing permissions, ownership, size, and modification dat es. The `user_info.txt` file is visible in the listing.
 
 ![My Image](screenshots/q1_6.png)
 
@@ -241,7 +241,7 @@ uptime
 17:06:43 up 14 days, 5 min, 0 users, load average: 5.41, 7.27, 7.46
 ```
 
-**Explanation:** The `uptime` command displays system runtime, number of logged-in users, and CPU load averages for the last 1, 5, and 15 minutes.
+**Explanation:** The `uptime` command displays system runtime, number of logged in users, and CPU load averages for the last 1, 5, and 15 minutes.
 
 ![My Image](screenshots/q1_10.png)
 
