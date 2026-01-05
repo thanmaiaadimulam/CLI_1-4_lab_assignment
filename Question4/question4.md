@@ -14,7 +14,7 @@ uptime -p
 up 2 weeks, 6 days, 48 minutes
 ```
 
-**Explanation:** Displays system uptime in "pretty" format showing how long the system has been running since the last reboot.
+**Explanation:** Displays system uptime showing how long the system has been running.
 
 ![My Image](screenshots/q4_1.png)
 
@@ -76,7 +76,7 @@ ps -u coder
   666 pts/0     00:00:00 ps
 ```
 
-**Explanation:** Lists all running processes owned by the user "coder", filtering out system processes and those belonging to other users.
+**Explanation:** Lists all running processes owned by the user "coder", filtering out other users and processes.
 
 ![My Image](screenshots/q4_2.png)
 
@@ -99,7 +99,7 @@ ps -u coder -o pid,pcpu,comm --sort=-pcpu | head -n 2
   274  8.8 firefox
 ```
 
-**Explanation:** Sorts processes by CPU percentage in descending order and displays the top process to identify which application is consuming the most CPU.
+**Explanation:** Sorts processes by CPU percentage and displays the top process to identify which application is consuming the most CPU.
 
 ![My Image](screenshots/q4_3.png)
 
@@ -143,7 +143,7 @@ renice -n 10 -p 712
 712 (process ID) old priority 0, new priority 10
 ```
 
-**Explanation:** Changes the "niceness" of the background sleep process to 10 using `renice`, lowering its priority to be more "nice" to other processes competing for CPU.
+**Explanation:** Changes the "niceness" of the background sleep process to 10 using `renice`, lowering its priority to other processes competing for CPU.
 
 ![My Image](screenshots/q4_4-9.png)
 
@@ -167,7 +167,7 @@ Mem:           249G        130G         15G        414M        103G        116G
 Swap:          8.0G        8.7M        8.0G
 ```
 
-**Explanation:** Displays system memory usage in human-readable format to verify available RAM and swap space usage.
+**Explanation:** Displays system memory usage in human readable format to verify available RAM and space usage.
 
 ![My Image](screenshots/q4_4-9.png)
 
@@ -190,7 +190,7 @@ Filesystem                                          Size  Used Avail Use% Mounte
 dockerPool/9027eeaf4359982261c55eaba530899fa04bd49661ec0c5ce29bf7daec3e6ded  13G  3.7G  9.3G  29% /
 ```
 
-**Explanation:** Checks disk usage for the partition hosting the home directory to verify available storage space.
+**Explanation:** Checks disk usage for hosting the home directory to verify available storage space.
 
 ![My Image](screenshots/q4_4-9.png)
 
@@ -232,7 +232,7 @@ lscpu > system_report.txt
 
 *(No output on success)*
 
-**Explanation:** Runs `lscpu` to gather CPU architecture details and redirects the output to `system_report.txt` for later review.
+**Explanation:** Runs `lscpu` to gather CPU architecture details and redirects the output to `system_report.txt`.
 
 ![My Image](screenshots/q4_4-9.png)
 
@@ -281,7 +281,7 @@ du -h --max-depth=1 | sort -hr
 512 /home/coder/Documents
 ```
 
-**Explanation:** Lists disk usage of directories in the home directory, limited to one level deep, sorted by size in descending order to identify the largest folders consuming disk space.
+**Explanation:** Lists disk usage of directories in the home directory, sorted by size in descending order to identify the largest folders.
 
 ![My Image](screenshots/q4_10.png)
 
